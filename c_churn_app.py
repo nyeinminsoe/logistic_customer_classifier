@@ -24,21 +24,9 @@ st.sidebar.markdown(
 st.title("Customer Churn Classifier")
 st.subheader("About the Dataset")
 with st.expander("About the Dataset", expanded=False):
-    st.write("The dataset from an Iranian telecom company's database over a period of 12 months." 
-             " A total of 3150 rows of data, each representing a customer, bear information for "
-             "13 columns. The attributes that are in this dataset include are as follows: \n" 
-             "call failures, \n"
-             "frequency of SMS, \n" 
-             "number of complaints, \n" 
-             "number of age group, \n"
-             "the charge amount, \n"
-             "type of service, \n"
-             "seconds of use, \n"
-             "status, \n"
-             "frequency of use, \n"
-             "and Customer Value.\n"
-             "Here is the link towards the data set - "
-             "https://www.kaggle.com/datasets/alinoranianesfahani/iranian-churn-dataset")
+    st.write("The dataset from an Iranian telecom company's database over a period of 12 months. A total of 3150 rows of data, each representing a customer, bear information for 13 columns.")
+    st.write("The attributes that are in this dataset include are as follows: call failures, frequency of SMS, number of complaints, number of age group, the charge amount, type of service, seconds of use, status, frequency of use, and Customer Value.")
+    st.write("Here is the link towards the data set - https://www.kaggle.com/datasets/alinoranianesfahani/iranian-churn-dataset")
 
 
 # input
