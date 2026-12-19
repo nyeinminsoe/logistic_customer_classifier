@@ -84,7 +84,7 @@ with st.container(border=True):
 
 # predict
 
-if st.button("🚀 Predict"):
+if st.button("🚀 Predict Customer Retention", type="primary", width="stretch"):
     input_data = pd.DataFrame([{
         "Call  Failure": Call_Failure,
         "Complains": Complains,
@@ -102,13 +102,27 @@ if st.button("🚀 Predict"):
 
     model=load_model()
     prediction = model.predict(input_data)
+    probs = model.predict_proba(input_data)[0]
+    confidence = probabilities[prediction] * 100
     
     # output
-    
-    if prediction == 1:
-        st.success(f'**🎉 This is your customer**')
-    else:
-        st.error(f'**💔 This is no longer your customer**')
+    st.divider()
+    with st.container(border=True):
+        st.subheader("Prediction Result")
+        res_col1, res_col2 = st.columns([2, 1], gap="large")
+
+        with res_col1:        
+            if prediction == 1:
+                st.success(f'**🎉 This customer would stay with the service. **')
+            else:
+                st.error(f'**💔 This customer would likely to leave the service.**')
+
+        with res_col2:
+            st.metric(
+                label="Model Confidence",
+                value=f"{confidence:.1f}%"
+            )
+            st.progress(int(confidence))
 
 
 
