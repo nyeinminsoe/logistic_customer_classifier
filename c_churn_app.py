@@ -57,6 +57,8 @@ with st.container(border=True):
             options=[0,1], index=0, help = "0 = active, 1 = Non-active"))
 
     st.divider()
+    st.caption("Usage & Value Metrics")
+    
     sld_cols = st.columns(3, gap="large")
     with sld_cols[0]:
         Call_Failure = st.slider(
