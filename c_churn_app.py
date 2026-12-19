@@ -131,10 +131,6 @@ if predict_button:
                 )
 
         with res_col2:
-            # Show confidence with a clean metric + exact probability split
-            prob_stay = float(probs[1] * 100)
-            prob_leave = float(probs[0] * 100)
-
             st.metric(
                 label="Model Confidence",
                 value=f"{confidence:.1f}%",
@@ -142,7 +138,6 @@ if predict_button:
                 delta_color="normal"
             )
             st.progress(confidence / 100)
-            st.caption(f"Stay: **{prob_stay:.1f}%**  |  Leave: **{prob_leave:.1f}%**")
 
 
 
