@@ -116,7 +116,7 @@ if predict_button:
         st.subheader("Prediction Result")
         st.divider()
 
-        res_col1, res_col2 = st.columns([2, 1], gap="large")
+        res_col1, res_col2 = st.columns([1, 1], gap="large")
 
         with res_col1:
             if prediction == 1:
