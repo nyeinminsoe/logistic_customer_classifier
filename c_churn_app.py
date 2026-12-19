@@ -55,8 +55,8 @@ with st.container(border=True):
         
     with sbox_cols[1]:
         Charge_Amount = int(st.selectbox(
-            "Charge amount ", 
-            list(range(10), index=0, help="0 is lowest, 9 is highest"))
+            "Charge amount", 
+            list(range(10)), index=0, help="0 is lowest, 9 is highest"))
         
     with sbox_cols[2]:
         Age_Group = int(st.selectbox(
