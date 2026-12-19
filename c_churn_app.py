@@ -21,7 +21,7 @@ with st.sidebar:
         """
         **Name:** Nyein Min Soe  
         **Student ID:** PIUS20230027  
-        **Email:** [nyeinminsoe@parami.edu.mm]
+        **Email:** nyeinminsoe@parami.edu.mm
         """
     )
 
