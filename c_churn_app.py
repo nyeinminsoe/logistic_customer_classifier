@@ -2,20 +2,14 @@ import pandas as pd
 import streamlit as st
 import joblib
 
-def load_model():
-    with open("c_churn_model.pkl", "rb") as f:
-        model = joblib.load(f)
-    return model
-
-st.set_page_config(page_title="Customer Churn Classifier", layout="wide")
-
-
 @st.cache_resource
 def load_model():
     with open("c_churn_model.pkl", "rb") as f:
         model = joblib.load(f)
     return model
 model = load_model()
+
+st.set_page_config(page_title="Customer Churn Classifier", layout="wide")
 
 # slidebar
 with st.sidebar:
