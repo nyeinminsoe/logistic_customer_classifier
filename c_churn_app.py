@@ -8,16 +8,18 @@ def load_model():
     return model
 
 # slidebar
-logo = "parami.jpg"
-st.sidebar.image(logo, use_container_width=True)
-st.sidebar.markdown(
-    """
-    Introduction to Machine Learning
-    Midterm Project\nNyein Min Soe
-    **Student ID:** PIUS20230027  
-    **Email:** nyeinminsoe@parami.edu.mm
-    """
-)
+with st.sidebar:
+    st.image("parami.jpg", width="stretch")
+    st.divider()
+    st.markdown("### Introduction to Machine Learning")
+    st.caption("Midterm Project")
+    st.markdown(
+        """
+        **Name:** Nyein Min Soe  
+        **Student ID:** PIUS20230027  
+        **Email:** [nyeinminsoe@parami.edu.mm](mailto:nyeinminsoe@parami.edu.mm)
+        """
+    )
 
 
 # title
