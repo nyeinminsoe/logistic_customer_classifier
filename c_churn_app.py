@@ -84,7 +84,7 @@ with st.container(border=True):
 
 # predict
 
-if st.button("🚀 Predict Customer Retention", type="primary", width="stretch"):
+if st.button("🚀 Predict Customer Retention", type="primary"):
     input_data = pd.DataFrame([{
         "Call  Failure": Call_Failure,
         "Complains": Complains,
@@ -103,7 +103,7 @@ if st.button("🚀 Predict Customer Retention", type="primary", width="stretch")
     model=load_model()
     prediction = model.predict(input_data)
     probs = model.predict_proba(input_data)[0]
-    confidence = probs[prediction] * 100
+    confidence = float(probs[prediction] * 100)
     
     # output
     st.divider()
