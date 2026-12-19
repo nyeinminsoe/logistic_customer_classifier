@@ -50,24 +50,25 @@ with st.container(border=True):
     sbox_cols = st.columns(4)
     with sbox_cols[0]:
         Complains = int(st.selectbox(
-            'Complains (0 is No complaint, 1 is having complaint.)', 
-            options=[1, 0], index=0))
+            "Complains", 
+            [1, 0], index=0, help="0 = No complaint, 1 = Has complaint"))
         
     with sbox_cols[1]:
         Charge_Amount = int(st.selectbox(
-            "Charge amount (0 is lowest, 9 is highest).", 
-            options=[0,1,2,3,4,5,6,7,8,9], index=0))
+            "Charge amount ", 
+            list(range(10), index=0, help="0 is lowest, 9 is highest"))
         
     with sbox_cols[2]:
         Age_Group = int(st.selectbox(
-            "Age Group (1 is younger age, 5 is older age)",
-            options=[1,2,3,4,5], index=0))
+            "Age Group",
+            [1,2,3,4,5], index=0, help="1 is younger age, 5 is older age"))
         
     with sbox_cols[3]:
         Status = int(st.selectbox(
-            "Sim Status (0 is active, 1 is non-active)", 
-            options=[0,1], index=0))
+            "Sim Status", 
+            options=[0,1], index=0, help = "0 = active, 1 = Non-active"))
 
+    st.divider()
     sld_cols = st.columns(3, gap="large")
     with sld_cols[0]:
         Call_Failure = st.slider(
