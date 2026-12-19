@@ -13,7 +13,7 @@ st.set_page_config(page_title="Customer Churn Classifier", layout="wide")
 
 # slidebar
 with st.sidebar:
-    st.image("parami.jpg", width="stretch")
+    st.image("parami.png", width="stretch")
     st.divider()
     st.markdown("### Introduction to Machine Learning")
     st.caption("Midterm Project")
