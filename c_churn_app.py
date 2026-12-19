@@ -23,7 +23,13 @@ st.sidebar.markdown(
 # title
 st.title("Customer Churn Classifier")
 st.subheader("About the Dataset")
-st.write('The dataset is randomly collected from an Iranian telecom companyâ€™s database over a period of 12 months.\nA total of 3150 rows of data, each representing a customer, bear information for 13 columns. \nThe attributes that are in this dataset are call failures, frequency of SMS, number of complaints, number of distinct calls, subscription length, age group, the charge amount, type of service, seconds of use, status, frequency of use, and Customer Value.')
+with st.expander("About the Dataset", expanded=False):
+    st.write("The dataset is randomly collected from an Iranian telecom company's database" 
+             "over a period of 12 months.A total of 3150 rows of data, each representing a"
+             "customer, bear information for 13 columns. The attributes that are in this "
+             "dataset are call failures, frequency of SMS, number of complaints, number of"
+             "distinct calls, subscription length, age group, the charge amount, type of "
+             "service, seconds of use, status, frequency of use, and Customer Value.")
 
 
 # input
