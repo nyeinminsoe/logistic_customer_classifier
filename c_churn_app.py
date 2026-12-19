@@ -24,7 +24,7 @@ st.sidebar.markdown(
 # title
 st.title('Customer Churn Classifier')
 st.subheader("About the Dataset")
-st.write('This dataset is randomly collected from an Iranian telecom companyâ€™s database over a period of 12 months. A total of 3150 rows of data, each representing a customer, bear information for 13 columns. The attributes that are in this dataset are call failures, frequency of SMS, number of complaints, number of distinct calls, subscription length, age group, the charge amount, type of service, seconds of use, status, frequency of use, and Customer Value.')
+st.write('The dataset is randomly collected from an Iranian telecom companyâ€™s database over a period of 12 months.\n A total of 3150 rows of data, each representing a customer, bear information for 13 columns. The attributes that are in this dataset are call failures, frequency of SMS, number of complaints, number of distinct calls, subscription length, age group, the charge amount, type of service, seconds of use, status, frequency of use, and Customer Value.')
 st.subheader("Select the parameters of the customer")
 
 
