@@ -83,20 +83,20 @@ with st.container(border=True):
 
 
 # predict
-
-if st.button("🚀 Predict Customer Retention", type="primary"):
-    input_data = pd.DataFrame([{
-        "Call  Failure": Call_Failure,
-        "Complains": Complains,
-        "Subscription  Length": Subscription_Length,
-        "Charge  Amount": Charge_Amount,
-        "Seconds of Use": Seconds_of_Use,
-        "Frequency of use": Frequency_of_use,
-        "Frequency of SMS": Frequency_of_SMS,
-        "Distinct Called Numbers": Distinct_Called_Numbers,
-        "Age Group": Age_Group,
-        "Status": Status,
-        "Customer Value": Customer_Value}])
+col1, col2, col3 = st.columns([1, 1, 1])
+    if st.button("🚀 Predict Customer Retention", type="primary", use_container_width=True):
+        input_data = pd.DataFrame([{
+            "Call  Failure": Call_Failure,
+            "Complains": Complains,
+            "Subscription  Length": Subscription_Length,
+            "Charge  Amount": Charge_Amount,
+            "Seconds of Use": Seconds_of_Use,
+            "Frequency of use": Frequency_of_use,
+            "Frequency of SMS": Frequency_of_SMS,
+            "Distinct Called Numbers": Distinct_Called_Numbers,
+            "Age Group": Age_Group,
+            "Status": Status,
+            "Customer Value": Customer_Value}])
 
 
 
