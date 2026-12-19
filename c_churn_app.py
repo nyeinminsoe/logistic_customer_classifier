@@ -49,17 +49,17 @@ with st.container(border=True):
     with sbox_cols[1]:
         Charge_Amount = int(st.selectbox(
             "Charge amount", 
-            list(range(10)), index=0, help="0 is lowest, 9 is highest"))
+            list(range(10)), index=0, help="0 = Lowest, 9 = Highest"))
         
     with sbox_cols[2]:
         Age_Group = int(st.selectbox(
             "Age Group",
-            [1,2,3,4,5], index=0, help="1 is younger age, 5 is older age"))
+            [1,2,3,4,5], index=0, help="1 = Younger age group, 5 = Older age group"))
         
     with sbox_cols[3]:
         Status = int(st.selectbox(
             "Sim Status", 
-            options=[0,1], index=0, help = "0 = active, 1 = Non-active"))
+            options=[0,1], index=0, help = "0 = Active, 1 = Non-active"))
 
     st.divider()
     
