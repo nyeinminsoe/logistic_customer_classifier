@@ -27,11 +27,13 @@ with st.sidebar:
 
 
 # title & dataset
+dataset_url = "https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset"
+
 st.title("Customer Churn Classifier")
 with st.expander("About the Dataset", expanded=False):
     st.write("The dataset is from an Iranian telecom company's database over 12 months. A total of 3150 rows of data, each representing a customer, bear information for 13 columns.")
     st.write("The attributes in this dataset are given as follows: call failures, frequency of SMS, number of complaints, number of age group, the charge amount, type of service, seconds of use, status, frequency of use, and Customer Value.")
-    st.write("Here is the link towards the data set - https://www.kaggle.com/datasets/alinoranianesfahani/iranian-churn-dataset")
+    st.write("Here is the link towards the data set [here]({dataset_url}).")
 
 
 # input
