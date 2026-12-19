@@ -121,12 +121,12 @@ if predict_button:
         with res_col1:
             if prediction == 1:
                 st.success(
-                    "### 🎉 Retained Customer\n"
+                    "### Retained Customer\n"
                     "Based on current usage and account metrics, **this customer is likely to stay** with the service."
                 )
             else:
                 st.error(
-                    "### 💔 High Churn Risk\n"
+                    "### High Churn Risk\n"
                     "Based on current usage and account metrics, **this customer is likely to leave** the service."
                 )
 
