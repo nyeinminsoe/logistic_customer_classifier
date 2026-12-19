@@ -28,7 +28,7 @@ st.subheader("Select the parameters of the customer")
 
 
 # input
-st.set_page_config(layought="wide")
+st.set_page_config(layout="wide")
 
 with st.container(border=True):
     st.subheader("Model Inputs")
