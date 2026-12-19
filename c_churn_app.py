@@ -7,7 +7,10 @@ def load_model():
         model = joblib.load(f)
     return model
 
+st.set_page_config(page_title="Customer Churn Classifier", layout="wide")
+
 # slidebar
+@st.cache_resource
 with st.sidebar:
     st.image("parami.jpg", width="stretch")
     st.divider()
@@ -22,7 +25,7 @@ with st.sidebar:
     )
 
 
-# title
+# title & dataset
 st.title("Customer Churn Classifier")
 with st.expander("About the Dataset", expanded=False):
     st.write("The dataset from an Iranian telecom company's database over a period of 12 months. A total of 3150 rows of data, each representing a customer, bear information for 13 columns.")
@@ -31,12 +34,10 @@ with st.expander("About the Dataset", expanded=False):
 
 
 # input
-st.set_page_config(layout="wide")
-
 with st.container(border=True):
     st.subheader("Model Inputs")
     
-    sbox_cols = st.columns(4)
+    sbox_cols = st.columns(4, gap="medium")
     with sbox_cols[0]:
         Complains = int(st.selectbox(
             "Complains", 
@@ -62,7 +63,7 @@ with st.container(border=True):
     sld_cols = st.columns(3, gap="large")
     with sld_cols[0]:
         Call_Failure = st.slider(
-            "Number of call failures.", 0, 36, 6, step=1)
+            "Number of call failures", 0, 36, 6, step=1)
         Subscription_Length = st.slider(
             "Total months of subscription", 3, 47, 35, step=1)
         Seconds_of_Use = st.slider(
@@ -83,6 +84,7 @@ with st.container(border=True):
 
 
 # predict
+st.write("")
 col1, col2, col3 = st.columns([1, 1, 1])
 with col2:
     predict_button = st.button("🚀 Predict Customer Retention", type="primary", use_container_width=True)
@@ -108,23 +110,39 @@ if predict_button:
     confidence = float(probs[prediction] * 100)
     
     # output
-    st.divider()
+    st.write("")
     with st.container(border=True):
         st.subheader("Prediction Result")
+        st.divider()
+
         res_col1, res_col2 = st.columns([2, 1], gap="large")
 
-        with res_col1:        
+        with res_col1:
             if prediction == 1:
-                st.success(f'**🎉 This customer would stay with the service. **')
+                st.success(
+                    "### 🎉 Retained Customer\n"
+                    "Based on current usage and account metrics, **this customer is likely to stay** with the service."
+                )
             else:
-                st.error(f'**💔 This customer would likely to leave the service.**')
+                st.error(
+                    "### 💔 High Churn Risk\n"
+                    "Based on current usage and account metrics, **this customer is likely to leave** the service."
+                )
 
         with res_col2:
+            # Show confidence with a clean metric + exact probability split
+            prob_stay = float(probs[1] * 100)
+            prob_leave = float(probs[0] * 100)
+
             st.metric(
                 label="Model Confidence",
-                value=f"{confidence:.1f}%"
+                value=f"{confidence:.1f}%",
+                delta="Low Risk" if prediction == 1 else "-High Risk",
+                delta_color="normal"
             )
-            st.progress(int(confidence))
+            st.progress(confidence / 100)
+            st.caption(f"Stay: **{prob_stay:.1f}%**  |  Leave: **{prob_leave:.1f}%**")
+
 
 
 
