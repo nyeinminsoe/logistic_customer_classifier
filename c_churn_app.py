@@ -101,7 +101,7 @@ if st.button("🚀 Predict Customer Retention", type="primary"):
 
 
     model=load_model()
-    prediction = model.predict(input_data)
+    prediction = model.predict(input_data)[0]
     probs = model.predict_proba(input_data)[0]
     confidence = float(probs[prediction] * 100)
     
