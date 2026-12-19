@@ -26,7 +26,7 @@ st.subheader("About the Dataset")
 with st.expander("About the Dataset", expanded=False):
     st.write("The dataset from an Iranian telecom company's database over a period of 12 months." 
              " A total of 3150 rows of data, each representing a customer, bear information for "
-             "13 columns. The attributes that are in this dataset are 
+             "13 columns. The attributes that are in this dataset include as follows: " 
              "call failures,"
              "frequency of SMS," 
              "number of complaints," 
