@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#E5B80B"              # Rich Parami Gold
+backgroundColor = "#FFFFFF"           # Clean white main canvas
+secondaryBackgroundColor = "#F8F9FA"  # Soft light-gray (sidebar & input backgrounds)
+textColor = "#1F2937"                 # Deep charcoal
+font = "sans serif"
