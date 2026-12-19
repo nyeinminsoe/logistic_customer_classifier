@@ -9,8 +9,15 @@ def load_model():
 
 st.set_page_config(page_title="Customer Churn Classifier", layout="wide")
 
-# slidebar
+
 @st.cache_resource
+def load_model():
+    with open("c_churn_model.pkl", "rb") as f:
+        model = joblib.load(f)
+    return model
+model = load_model()
+
+# slidebar
 with st.sidebar:
     st.image("parami.jpg", width="stretch")
     st.divider()
