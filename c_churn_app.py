@@ -10,10 +10,10 @@ def load_model():
 # slidebar
 logo = "parami.jpg"
 st.sidebar.image(logo, use_container_width=True)
-st.sidebar.title("Introduction to Machine Learning")
-st.sidebar.subheader("Midterm Project\nNyein Min Soe")
 st.sidebar.markdown(
     """
+    Introduction to Machine Learning
+    Midterm Project\nNyein Min Soe
     **Student ID:** PIUS20230027  
     **Email:** nyeinminsoe@parami.edu.mm
     """
