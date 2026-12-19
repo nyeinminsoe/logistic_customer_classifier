@@ -88,7 +88,7 @@ with st.container(border=True):
 st.write("")
 col1, col2, col3 = st.columns([1, 1, 1])
 with col2:
-    predict_button = st.button("🚀 Predict Customer Retention", type="primary", use_container_width=True)
+    predict_button = st.button("🚀 **Predict Customer Retention**", type="primary", use_container_width=True)
 if predict_button:
     input_data = pd.DataFrame([{
         "Call  Failure": Call_Failure,
